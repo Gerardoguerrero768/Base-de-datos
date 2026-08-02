@@ -83,7 +83,7 @@ CREATE TABLE pedido(
     REFERENCES cliente (cliente_id),
     representante_id INT NOT NULL
     CONSTRAINT fk_pedido_representante
-    FOREIGN KEY /(
+    FOREIGN KEY
 );
 GO
 
@@ -123,4 +123,4 @@ SELECT SYSDATETIME();
 ```
 
 ## DIAGRAMA FINAL
-![comercializadora](../../img/)
+![comercializadora](../../img/Diagramas-finales/comerzializadora.png)
