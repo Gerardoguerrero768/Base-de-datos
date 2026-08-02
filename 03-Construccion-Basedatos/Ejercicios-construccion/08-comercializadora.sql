@@ -81,12 +81,13 @@ CREATE TABLE pedido(
     REFERENCES cliente (cliente_id),
     representante_id INT NOT NULL
     CONSTRAINT fk_pedido_representante
-    FOREIGN KEY /(
+    FOREIGN KEY (representante_id)
+    REFERENCES representante (representante_id)
 );
 GO
 
 
-/* 
+/*
 
 */
 
@@ -95,10 +96,10 @@ CREATE TABLE detalle_pedido(
     producto_id CHAR(5) NOT NULL,
     fabricante_id CHAR(3) NOT NULL,
     precio DECIMAL(10,2) NOT NULL,
-    crate_at DATETIME2 NOT NULL,
+    crate_at DATETIME2 NOT NULL
     CONSTRAINT df_detalle_pedido_create_at
     DEFAULT SYSDATETIME(),
-    update_at DATETIME2 NOT NULL,
+    update_at DATETIME2 NOT NULL
     CONSTRAINT df_detalle_pedido_update_at
     DEFAULT SYSDATETIME(),
     CONSTRAINT ck_detalle_pedido_precio
@@ -115,6 +116,7 @@ CREATE TABLE detalle_pedido(
     FOREIGN KEY (producto_id, fabricante_id) -- Foreing key de producto
     REFERENCES producto (producto_id, fabricante_id)
 );
+GO
 
 SELECT SYSDATETIME();
 
