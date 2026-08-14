@@ -153,3 +153,30 @@ FROM productos AS p;
 	/ División
 	% Modulo o Residuo de la división
 */
+
+--Seleccionar los empleados y calcular su salario anual
+SELECT 
+	e.nombre,
+	e.apellido_paterno,
+	e.apellido_materno,
+	e.salario AS salario_anual,
+	(salario * 12) AS salario_anual
+FROM empleados AS e;
+GO
+
+--Seleccionar el detalle de las ventas, mostrando
+--Numero de venta, cantidad, precio, descuento
+--Calcular el importe bruto (cantidad por el precio)
+--Calcular el importe con eel descuento (importe_bruto * descuento / 100)
+--Calcular el importe neto (importe_bruto por 1 menos el descuento / 100)
+
+SELECT
+	dv.id_venta AS #venta,
+	dv.cantidad AS cantidad_vendida,
+	dv.precio AS [precio de venta],
+	dv.descuento AS 'descuento de venta',
+	(dv.cantidad * dv.precio) AS importe_bruto,
+	((dv.cantidad * dv.precio) / 100.0) AS importe_descuento,
+	((dv.cantidad * dv.precio) * (1.0 - dv.descuento / 100.0)) AS importe_neto
+FROM detalle_ventas AS dv;
+GO
